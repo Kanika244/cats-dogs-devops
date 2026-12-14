@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: catsdogs
-        image: <DOCKERHUB_USERNAME>/catsdogs:latest
+        image: kanika412/catsdogs:latest
         ports:
         - containerPort: 5000
         resources:
