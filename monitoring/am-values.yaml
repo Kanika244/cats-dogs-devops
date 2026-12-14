@@ -1,0 +1,17 @@
+alertmanager:
+  config:
+    route:
+      receiver: ops-team
+      group_wait: 10s
+      group_interval: 30s
+      repeat_interval: 5m
+      routes:
+      - receiver: "null"
+        matchers:
+        - alertname = "Watchdog"
+    receivers:
+    - name: "null"
+    - name: ops-team
+      webhook_configs:
+      - url: "https://webhook.site/<your-id>"
+        send_resolved: true

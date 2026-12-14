@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cats vs Dogs</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 60px; }
+    button { font-size: 28px; padding: 20px 40px; margin: 10px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Cats vs Dogs 🐱🐶</h1>
+  <form method="POST">
+    <button name="vote" value="cats">🐱 Cats</button>
+    <button name="vote" value="dogs">🐶 Dogs</button>
+  </form>
+  <h2>Cats: {{ votes.cats }} | Dogs: {{ votes.dogs }}</h2>
+  <p>Version: v1</p>
+</body>
+</html>

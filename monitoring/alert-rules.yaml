@@ -1,0 +1,26 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: catsdogs-alerts
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+  - name: catsdogs.rules
+    rules:
+    - alert: CatsDogsDown
+      expr: kube_deployment_status_replicas_available{namespace="default",deployment="catsdogs"} == 0
+      for: 30s
+      labels:
+        severity: critical
+      annotations:
+        summary: "Cats vs Dogs app is down"
+        description: "No available replicas for catsdogs deployment."
+    - alert: CatsDogsHighCPU
+      expr: sum(rate(container_cpu_usage_seconds_total{namespace="default",pod=~"catsdogs.*",container!=""}[1m])) > 0.4
+      for: 30s
+      labels:
+        severity: warning
+      annotations:
+        summary: "High CPU on catsdogs pods"
